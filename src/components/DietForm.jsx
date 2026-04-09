@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react'
 
 function DietForm({ foods, onAnalyze, age, onAgeChange }) {
-  const foodSuggestionsId = 'food-suggestions'
   const initialEntry = useMemo(() => ({ food: foods[0] || '', quantity: 1 }), [foods])
   const [entries, setEntries] = useState([initialEntry])
 
@@ -52,16 +51,24 @@ function DietForm({ foods, onAnalyze, age, onAgeChange }) {
           onChange={(event) => onAgeChange(event.target.value)}
         />
       </div>
+      <div className="form-row">
+        <strong>Enter Food</strong>
+        <strong>Quantity</strong>
+        <strong>Action</strong>
+      </div>
 
       {entries.map((entry, index) => (
         <div className="form-row" key={`${entry.food}-${index}`}>
-          <input
-            type="text"
-            list={foodSuggestionsId}
-            placeholder="Type food name"
+          <select
             value={entry.food}
             onChange={(event) => updateEntry(index, 'food', event.target.value)}
-          />
+          >
+            {foods.map((food) => (
+              <option value={food} key={food}>
+                {food}
+              </option>
+            ))}
+          </select>
           <input
             type="number"
             min="0.25"
@@ -74,11 +81,6 @@ function DietForm({ foods, onAnalyze, age, onAgeChange }) {
           </button>
         </div>
       ))}
-      <datalist id={foodSuggestionsId}>
-        {foods.map((food) => (
-          <option value={food} key={food} />
-        ))}
-      </datalist>
 
       <div className="action-row">
         <button type="button" className="ghost-btn" onClick={addRow}>
